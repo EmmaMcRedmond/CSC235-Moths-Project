@@ -208,6 +208,45 @@ d3.select('#points')
         .attr("r", 3)
         .style("fill", d => colorMap[d[2]]); 
 
+//Pie Chart
+
+const grouped = d3.group(data, 
+    d => d.family, 
+    d => d.date.toISOString()
+);
+
+d3.select("pie_chart")
+        .attr("width")
+        .attr("height")
+        Math.min(width, height) / 2
+        .append("g").attr("transform", "translate(" + width / 2 + "," + height / 2 + ")");
+
+//Select colors for Pie Chart
+d3.scaleOrdinal(['#4daf4a','#377eb8','#ff7f00','#984ea3','#e41a1c']);
+
+
+// Generate the pie
+d3.pie().value(function(d) { });
+
+    // Generate the arcs
+    var arc = d3.arc()
+                .innerRadius(0)
+                .outerRadius(radius);
+
+    //Generate groups
+    var arcs = g.selectAll("arc")
+                .data(pie(data))
+                .enter()
+                .append("g")
+                .attr("class", "arc")
+
+    //Draw arc paths
+    arcs.append("path")
+        .attr("fill", function(d, i) {
+            return color(i);
+        })
+        .attr("d", arc);
+
 /* (LORELEI) VERY BASIC LEGEND, I DON'T LIKE THE LOCATION BUT HAVING HARD TIME WITH MOVING IT
   DEFINITELY MORE EFFFICIENT METHODS BUT IT DOES WORK, CONSULTED https://d3-graph-gallery.com/graph/custom_legend.html
 */
